@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Menu Sehat by putra</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <h1>🥗 Perencanaan Menu Sehat <span class="tag">ULTIMATE</span></h1>
+        <p>Metode Himpunan I • Kalkulator Kalori • Merupakan website yang dibangun untuk membantu menghitung kalori.</p>
+      </div>
+      <div class="header-controls">
+        <label class="switch">
+          <input id="darkToggle" type="checkbox">
+          <span class="slider"></span>
+        </label>
+        <small>Dark Mode</small>
+      </div>
+    </header>
+
+    <main>
+      <section class="search-panel card">
+        <h2>Pilih Kategori & Batas Kalori (per 100g)</h2>
+        <div class="row">
+          <select id="kategori">
+            <option value=""> Pilih Kategori </option>
+            <option value="karbo">Karbohidrat</option>
+            <option value="protein">Protein</option>
+            <option value="sayur">Sayuran</option>
+            <option value="buah">Buah</option>
+            <option value="susu">Susu & Olahan</option>
+          </select>
+
+          <input id="maxKalori" type="number" placeholder="Maks kalori (contoh: 100)" min="0" />
+
+          <button id="btnCari" class="btn primary">🔍 Cari Menu Sehat</button>
+        </div>
+
+        <div class="advanced">
+          <label>Masukan keyword</label>
+          <input id="keyword" placeholder="mis: nasi, apel, salmon" />
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="left-col">
+          <section class="card results" id="resultsCard">
+            <h3>Hasil Rekomendasi</h3>
+            <div id="results" class="list"></div>
+            <div id="noResults" class="no-results" style="display:none">Tidak ada rekomendasi yang cocok.</div>
+          </section>
+
+          <section class="card admin">
+            <h3>Admin — Tambah Makanan</h3>
+            <div class="admin-form">
+              <input id="a_nama" placeholder="Nama makanan" />
+              <select id="a_kategori">
+                <option value="karbo">Karbo</option>
+                <option value="protein">Protein</option>
+                <option value="sayur">Sayur</option>
+                <option value="buah">Buah</option>
+                <option value="susu">Susu</option>
+              </select>
+              <input id="a_kalori" type="number" placeholder="Kalori (kcal)" />
+              <input id="a_protein" type="number" placeholder="Protein (g)" step="0.1" />
+              <input id="a_lemak" type="number" placeholder="Lemak (g)" step="0.1" />
+              <div class="admin-actions">
+                <button id="addItemBtn" class="btn">➕ Tambah Item</button>
+                <button id="saveDBBtn" class="btn outline">💾 Simpan ke localStorage</button>
+                <button id="resetDBBtn" class="btn ghost">↺ Reset ke default</button>
+              </div>
+              <small class="muted">Item baru akan langsung muncul saat mencari.</small>
+            </div>
+          </section>
+        </div>
+
+        <div class="right-col">
+          <section class="card daily">
+            <h3>Menu Harian <small>(Item yang kamu tambahkan)</small></h3>
+            <div id="dailyList" class="list"></div>
+
+            <div class="totals">
+              <div>Target Kalori: <input id="targetKalori" type="number" value="2000" min="0" /></div>
+              <div>Terpenuhi: <span id="targetPct">0%</span></div>
+            </div>
+
+            <div class="progress-bar">
+              <div id="progressFill" style="width:0%"></div>
+            </div>
+
+            <div class="nutri-totals">
+              <div>Total Kalori: <span id="totalKal">0</span> kcal</div>
+              <div>Total Protein: <span id="totalProtein">0</span> g</div>
+              <div>Total Lemak: <span id="totalFat">0</span> g</div>
+              <div>Jumlah Item: <span id="totalItems">0</span></div>
+            </div>
+
+            <div class="menu-actions">
+              <button id="clearDaily" class="btn outline">Clear Menu Harian</button>
+              <button id="exportCSV" class="btn">⬇️ Export CSV</button>
+            </div>
+          </section>
+
+          <section class="card viz">
+            <h4>📈 Visualisasi Gizi</h4>
+            <canvas id="nutritionChart"></canvas>
+          </section>
+
+          <section class="card venn">
+            <h4>🎯 Venn 3-set Interaktif (Drag & Click Region)</h4>
+            <canvas id="vennCanvas" width="380" height="260" style="touch-action:none;"></canvas>
+            <div id="vennInfo" class="venn-info">Klik regio untuk lihat item.</div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <small>© 2025 • Perencanaan Menu Sehat</small>
+    </footer>
+
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
